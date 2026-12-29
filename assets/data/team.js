@@ -1,25 +1,25 @@
 /* =========================================================
-   DATOS DEL EQUIPO  —  este es el archivo que editas cada curso.
-   No hace falta tocar ningún otro archivo.
+   TEAM DATA  —  this is the file you edit every season.
+   No other file needs to be touched.
 
-   Un bloque por curso, del más reciente al más antiguo.
-   El primero de la lista se marca como "CURRENT TEAM".
+   One block per season, from the most recent to the oldest.
+   The first one in the list is marked as "CURRENT TEAM".
 
-     season    : texto del curso, p. ej. "2026/2027"
-     teamPhoto : foto grande de todo el equipo
-     photoPosition : opcional. Qué parte de la foto se ve en la cabecera:
-                     "0%" arriba, "100%" abajo. Sin esta línea, "45%".
+     season    : the season's label, e.g. "2026/2027"
+     teamPhoto : large photo of the whole team
+     photoPosition : optional. Which part of the photo shows in the header:
+                     "0%" top, "100%" bottom. Without this line, "45%".
      departments:
-        name        : nombre del departamento
-        description : texto opcional bajo el título
-        photo       : foto de grupo del departamento
-        feature     : opcional. Cuadro de texto a la derecha de la foto,
-                      con title (título) y text (párrafo), o con people:
-                      una lista de { name, role } que se ve en letra grande
+        name        : department name
+        description : optional text below the heading
+        photo       : department group photo
+        feature     : optional. Text box to the right of the photo,
+                      with title and text (a paragraph), or with people:
+                      a list of { name, role } shown in large letters
 
-   Las rutas de las fotos ya están puestas. Basta con subir cada foto
-   a su carpeta con ese nombre exacto (minúsculas, sin acentos ni
-   espacios). Mientras una foto no exista, la web muestra
+   The photo paths are already set. Just upload each photo to its
+   folder with that exact name (lowercase, no accents, no spaces).
+   While a photo does not exist, the website shows
    "Team photo coming soon".
    ========================================================= */
 

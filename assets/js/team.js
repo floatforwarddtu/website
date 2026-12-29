@@ -1,5 +1,5 @@
-/* Dibuja la página de equipo a partir de assets/data/team.js.
-   No hace falta editar este archivo para cambiar fotos o cursos. */
+/* Draws the team page from assets/data/team.js.
+   No need to edit this file to change photos or seasons. */
 (function () {
   if (typeof TEAM === "undefined" || !TEAM.length) return;
 
@@ -38,7 +38,7 @@
       sec.appendChild(desc);
     }
 
-    // Foto de grupo del departamento. Si el archivo aún no existe, se avisa.
+    // Department group photo. If the file does not exist yet, a notice is shown.
     var media;
     if (d.photo) {
       var photo = document.createElement("img");
@@ -51,7 +51,7 @@
       media = comingSoon();
     }
 
-    // Con "feature", la foto va a la izquierda y el cuadro de texto a la derecha
+    // With "feature", the photo goes on the left and the text box on the right
     if (d.feature) {
       var row = document.createElement("div");
       row.className = "dept__feature";
@@ -67,7 +67,7 @@
         bp.textContent = d.feature.text;
         box.appendChild(bp);
       }
-      // Con "people", nombres en grande y el cargo debajo
+      // With "people", large names with the role below
       if (d.feature.people) {
         box.classList.add("dept__box--people");
         d.feature.people.forEach(function (p) {
@@ -95,11 +95,11 @@
     var s = TEAM[i];
     seasonEl.textContent = s.season;
     badge.style.visibility = i === 0 ? "visible" : "hidden";
-    // Mientras un curso no tenga foto de grupo, se ve una foto del barco.
+    // While a season has no group photo, a photo of the boat is shown.
     var fallback = "images/boat/team-default.jpg";
     var pre = new Image();
-    var shown = i;  // si mientras carga se cambia de curso, esta foto ya no se pone
-    // La foto va en la variable --photo: el CSS la usa entera y, detrás, desenfocada
+    var shown = i;  // if the season changes while it loads, this photo is not applied
+    // The photo goes into the --photo variable, which the CSS uses for the header
     pre.onload = function () {
       if (shown !== i) return;
       hero.style.setProperty("--photo", "url('" + pre.src + "')");

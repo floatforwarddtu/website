@@ -1,4 +1,4 @@
-/* Menú móvil y año del pie. Se carga en todas las páginas. */
+/* Mobile menu and the year in the footer. Loaded on every page. */
 (function () {
   var toggle = document.querySelector(".nav-toggle");
   var nav = document.querySelector(".nav");

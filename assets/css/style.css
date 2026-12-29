@@ -1,20 +1,20 @@
 /* =========================================================
-   DTU Float Forward — hoja de estilos única
-   Todo el diseño del sitio vive aquí. Los colores y medidas
-   principales están en :root; cambiarlos ahí afecta a todo.
+   DTU Float Forward — the single stylesheet
+   All of the site's design lives here. The main colours and
+   sizes are in :root; changing them there affects everything.
    ========================================================= */
 
 :root {
-  --red: #B90000;        /* rojo del logo de Float Forward */
-  --red-deep: #990000;   /* rojo del logo de DTU, para degradados */
-  --sea: #0D2B45;        /* azul marino del mar, para secciones oscuras */
-  --sea-soft: #EAF1F6;   /* azul muy claro de fondo */
-  --ink: #16161A;        /* texto y fondos oscuros */
-  --mist: #F6F5F4;       /* gris muy claro de fondo */
-  --grey: #6E7076;       /* texto secundario */
+  --red: #B90000;        /* red of the Float Forward logo */
+  --red-deep: #990000;   /* red of the DTU logo, for gradients */
+  --sea: #0D2B45;        /* navy blue of the sea, for dark sections */
+  --sea-soft: #EAF1F6;   /* very light blue background */
+  --ink: #16161A;        /* text and dark backgrounds */
+  --mist: #F6F5F4;       /* very light grey background */
+  --grey: #6E7076;       /* secondary text */
   --line: rgba(0, 0, 0, 0.1);
 
-  --wrap: 1140px;        /* ancho máximo del contenido */
+  --wrap: 1140px;        /* maximum content width */
   --radius: 10px;
   --header-h: 72px;
 }
@@ -48,7 +48,7 @@ p { margin: 0 0 1.1em; }
 .section--ink { background: var(--ink); color: #fff; }
 .section--ink h2 { color: #fff; }
 
-/* Secciones de color. Sobre fondo oscuro el texto pasa a blanco. */
+/* Coloured sections. On a dark background the text turns white. */
 .section--red { background: linear-gradient(135deg, var(--red), var(--red-deep)); color: #fff; }
 .section--sea { background: var(--sea); color: #fff; }
 .section--sea-soft { background: var(--sea-soft); }
@@ -61,16 +61,16 @@ p { margin: 0 0 1.1em; }
 .section--red .stat { border-left-color: #fff; }
 .section--red .stat__label, .section--sea .stat__label { color: rgba(255,255,255,0.85); }
 .section--sea .card, .section--red .card { color: var(--ink); border: 0; }
-/* Las tarjetas son blancas: dentro, el texto vuelve a sus colores normales */
+/* Cards are white: inside them, text goes back to its normal colours */
 .section--sea .card h3, .section--red .card h3 { color: var(--ink); }
 .section--sea .card .muted, .section--red .card .muted { color: var(--grey); }
 
-/* Botón blanco, para usar sobre fondo rojo */
+/* White button, for use on a red background */
 .btn.btn--light { background: #fff; color: var(--red); }
 .btn.btn--light:hover { background: var(--sea); color: #fff; }
 
-/* Tira de fotos a todo el ancho */
-.photo-strip { display: grid; grid-template-columns: repeat(3, 1fr); margin-bottom: clamp(32px, 5vw, 64px); }  /* espacio en blanco debajo */
+/* Full-width photo strip */
+.photo-strip { display: grid; grid-template-columns: repeat(3, 1fr); margin-bottom: clamp(32px, 5vw, 64px); }  /* white space below */
 .photo-strip img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
 @media (max-width: 640px) {
   .photo-strip { grid-template-columns: 1fr 1fr; }
@@ -103,12 +103,12 @@ p { margin: 0 0 1.1em; }
 .btn:hover { background: var(--red-deep); }
 .btn--ghost { background: transparent; border: 1px solid rgba(255,255,255,0.5); }
 .btn--ghost:hover { background: rgba(255,255,255,0.14); }
-/* Botón con borde rojo, para fondos claros */
+/* Button with a red border, for light backgrounds */
 .btn--outline { background: transparent; color: var(--red); border: 1px solid var(--red); }
 .btn--outline:hover { background: var(--red); color: #fff; }
 button.btn { border: 0; cursor: pointer; font: inherit; font-weight: 600; }
 
-/* ---------------- Cabecera ---------------- */
+/* ---------------- Header ---------------- */
 .header {
   position: sticky; top: 0; z-index: 50;
   background: rgba(255,255,255,0.95);
@@ -128,7 +128,7 @@ button.btn { border: 0; cursor: pointer; font: inherit; font-weight: 600; }
 }
 .logo img { height: 52px; width: auto; }
 
-/* Logo de DTU, a la derecha de los enlaces */
+/* DTU logo, to the right of the links */
 .dtu-logo { display: flex; align-items: center; margin-left: 28px; padding-left: 28px; border-left: 1px solid var(--line); }
 .dtu-logo img { height: 40px; width: auto; }
 
@@ -139,7 +139,7 @@ button.btn { border: 0; cursor: pointer; font: inherit; font-weight: 600; }
 }
 .nav a:hover { border-bottom-color: var(--red); }
 .nav a[aria-current="page"] { border-bottom-color: var(--red); color: var(--red); }
-/* "Join the team" destacado como botón en el menú */
+/* "Join the team" highlighted as a button in the menu */
 .nav a.nav__cta { white-space: nowrap; background: var(--red); color: #fff; padding: 8px 16px; border-radius: 999px; border-bottom: 0; }
 .nav a.nav__cta:hover, .nav a.nav__cta[aria-current="page"] { background: var(--red-deep); color: #fff; }
 
@@ -181,7 +181,7 @@ button.btn { border: 0; cursor: pointer; font: inherit; font-weight: 600; }
 .hero::after {
   content: ""; position: absolute; inset: 0;
   background:
-    linear-gradient(90deg, rgba(8,20,28,0.6), rgba(8,20,28,0) 65%),  /* oscurece el lado del texto */
+    linear-gradient(90deg, rgba(8,20,28,0.6), rgba(8,20,28,0) 65%),  /* darkens the side with the text */
     linear-gradient(180deg, rgba(8,20,28,0.35), rgba(8,20,28,0.78));
 }
 .hero__content { position: relative; z-index: 2; color: #fff; padding: 72px 24px; }
@@ -189,27 +189,27 @@ button.btn { border: 0; cursor: pointer; font: inherit; font-weight: 600; }
 .hero__content p { font-size: 1.2rem; max-width: 52ch; color: rgba(255,255,255,0.9); }
 .hero__actions { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 28px; }
 
-/* Hero más corto para páginas interiores */
+/* Shorter hero for inner pages */
 .hero--page { min-height: clamp(300px, 42vh, 420px); }
 
-/* Cabecera de Team: la foto de grupo ocupa todo el ancho y la altura crece
-   con el ancho de la pantalla, con un tope de 600px. La foto se recorta
-   por arriba y por abajo; center 45% centra la zona de las caras.
-   Cada curso puede cambiarlo con photoPosition en team.js (--photo-pos). */
+/* Team header: the group photo fills the full width and its height grows
+   with the screen width, up to 600px. The photo is cropped at the top
+   and bottom; center 45% centres the area with the faces.
+   Each season can change it with photoPosition in team.js (--photo-pos). */
 .hero--team { min-height: clamp(360px, 36vw, 600px); align-items: flex-end; }
 .hero--team .hero__img { background-image: var(--photo); background-size: cover; background-position: center var(--photo-pos, 45%); }
-/* Velo mucho más suave: solo oscurece la parte de abajo, donde va el texto */
+/* Much lighter overlay: it only darkens the bottom, where the text is */
 .hero--team::after { background: linear-gradient(180deg, rgba(8,20,28,0) 45%, rgba(8,20,28,0.55)); }
 .hero--team .hero__content { padding-top: 0; padding-bottom: 28px; }
 .hero--team h1 { text-shadow: 0 2px 14px rgba(0,0,0,0.45); }
 
-/* Cabecera con foto de Sponsors, News y Contact */
+/* Photo header for Sponsors, News and Contact */
 .page-hero .hero__content { width: 100%; }
 .page-hero h2 { color: #fff; }
 .page-hero .eyebrow { color: #FF8A80; }
 .page-hero .lead { color: rgba(255,255,255,0.9); }
 
-/* ---------------- Rejillas ---------------- */
+/* ---------------- Grids ---------------- */
 .grid { display: grid; gap: 28px; }
 .grid--2 { grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); }
 .grid--3 { grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
@@ -227,7 +227,7 @@ button.btn { border: 0; cursor: pointer; font: inherit; font-weight: 600; }
 .stat__num { font-family: "Archivo Black", sans-serif; font-size: 2.2rem; line-height: 1; }
 .stat__label { color: var(--grey); font-size: 0.95rem; }
 
-/* ---------------- Equipo ---------------- */
+/* ---------------- Team ---------------- */
 .season-switch {
   display: flex; align-items: center; justify-content: center; gap: 16px;
   margin: 8px 0 6px;
@@ -256,10 +256,10 @@ button.btn { border: 0; cursor: pointer; font: inherit; font-weight: 600; }
 .dept__bar { width: 6px; height: 22px; background: var(--red); border-radius: 3px; flex: 0 0 auto; }
 .dept__head h3 { margin: 0; font-size: 1.25rem; }
 .dept__desc { color: var(--grey); margin: -8px 0 24px; max-width: 70ch; }
-/* Foto de grupo del departamento: tope de 640px porque las fotos son pequeñas */
+/* Department group photo: capped at 640px because the photos are small */
 .dept__photo { width: 100%; max-width: 640px; border-radius: 8px; margin-bottom: 24px; }
 
-/* Foto + cuadro de texto a la derecha (campo "feature" en team.js) */
+/* Photo + text box on the right ("feature" field in team.js) */
 .dept__feature { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 28px; align-items: start; }
 .dept__feature .dept__photo { max-width: none; margin-bottom: 0; }
 .dept__box {
@@ -268,7 +268,7 @@ button.btn { border: 0; cursor: pointer; font: inherit; font-weight: 600; }
 }
 .dept__box h4 { font-family: "Archivo Black", sans-serif; font-size: 1.15rem; line-height: 1.25; margin: 0 0 12px; color: var(--red); }
 .dept__box p { margin: 0; }
-/* Cuadro con nombres (campo "people"): nombre grande y cargo en rojo debajo */
+/* Box with names ("people" field): large name with the role in red below */
 .dept__box--people { align-self: start; display: flex; flex-direction: column; justify-content: center; gap: 18px; padding: 24px 28px; }
 .dept__person { display: flex; flex-direction: column; gap: 6px; }
 .dept__person-name { font-family: "Archivo Black", sans-serif; font-size: clamp(1.5rem, 2.6vw, 2rem); line-height: 1.1; color: var(--ink); }
@@ -276,7 +276,7 @@ button.btn { border: 0; cursor: pointer; font: inherit; font-weight: 600; }
 .dept__person + .dept__person { padding-top: 18px; border-top: 1px solid var(--line); }
 @media (max-width: 760px) { .dept__feature { grid-template-columns: 1fr; } }
 
-/* ---------------- Patrocinadores ---------------- */
+/* ---------------- Sponsors ---------------- */
 .sponsors-season { margin: 0 0 40px; color: var(--red); text-align: center; text-transform: uppercase; }
 .tier + .tier { margin-top: 48px; }
 .tier h3 { font-size: 0.82rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--grey); }
@@ -288,12 +288,12 @@ button.btn { border: 0; cursor: pointer; font: inherit; font-weight: 600; }
 }
 .logos a, .logos div { display: flex; align-items: center; justify-content: center; min-height: 72px; }
 .logos img { max-height: 62px; width: auto; object-fit: contain; transition: transform 0.2s; }
-.logos a:hover img { transform: scale(1.06); }   /* indica que el logo es un enlace */
-/* Logos casi cuadrados: algo más altos para que su texto se lea igual que el resto */
+.logos a:hover img { transform: scale(1.06); }   /* shows that the logo is a link */
+/* Nearly square logos: a bit taller so their text reads as well as the rest */
 .logos img.logo-square { max-height: 92px; }
 
-/* Logo de la competición en "About us" (portada). El logo es blanco,
-   por eso va sobre un recuadro azul marino. Es un enlace a su web. */
+/* Competition logo in "About us" (home page). The logo is white,
+   so it sits on a navy box. It links to the competition's website. */
 .comp-row { align-items: center; margin-top: 12px; }
 .comp-row p { margin: 0; }
 .comp-logo {
@@ -305,12 +305,12 @@ button.btn { border: 0; cursor: pointer; font: inherit; font-weight: 600; }
 .comp-logo:hover { transform: translateY(-3px); }
 @media (max-width: 640px) { .comp-logo img { height: 60px; } }
 
-/* ---------------- Tarjeta destacada con dos caras (portada) ---------------- */
+/* ---------------- Two-sided highlight card (home page) ---------------- */
 .highlight { position: relative; background-size: cover; background-position: center; background-color: var(--sea); }
 .highlight::before { content: ""; position: absolute; inset: 0; background: rgba(13,43,69,0.35); }
 .highlight .wrap { position: relative; }
 
-/* Las dos caras ocupan la misma celda; la de detrás está transparente */
+/* Both faces share the same cell; the back one is transparent */
 .flip { display: grid; background: rgba(255,255,255,0.94); border-radius: var(--radius); outline: none; }
 .flip__face {
   grid-area: 1 / 1; display: grid; gap: 32px; align-items: center;
@@ -339,14 +339,14 @@ button.btn { border: 0; cursor: pointer; font: inherit; font-weight: 600; }
 @media (max-width: 760px) {
   .flip__front, .flip__back { grid-template-columns: 1fr; }
   .flip__back img { display: none; }
-  /* En una columna, la foto toma su altura de aspect-ratio y no del hueco
-     que deja la otra cara: así no se estira ni se recorta en el móvil */
+  /* In a single column the photo takes its height from aspect-ratio, not from
+     the space left by the other face, so it is not stretched or cropped on phones */
   .flip__face { align-content: center; }
   .flip img { height: auto; }
 }
 
-/* ---------------- Noticias ---------------- */
-/* Separación entre noticias */
+/* ---------------- News ---------------- */
+/* Spacing between news posts */
 .post + .post { margin-top: 64px; padding-top: 56px; border-top: 1px solid var(--line); }
 .post__date { font-size: 0.82rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--red); font-weight: 600; }
 .quote {
@@ -356,7 +356,7 @@ button.btn { border: 0; cursor: pointer; font: inherit; font-weight: 600; }
 }
 .quote footer { font-size: 0.88rem; color: var(--grey); font-weight: 600; letter-spacing: 0.04em; }
 
-/* ---------------- Contacto ---------------- */
+/* ---------------- Contact ---------------- */
 .field { margin-bottom: 18px; }
 .field label { display: block; font-size: 0.88rem; font-weight: 600; margin-bottom: 6px; }
 .field input, .field textarea {
@@ -387,7 +387,7 @@ button.btn { border: 0; cursor: pointer; font: inherit; font-weight: 600; }
 .join-step h3 { margin: 0 0 6px; }
 .join-step p { margin: 0; color: rgba(255,255,255,0.88); }
 
-/* Siempre 2 x 2 en ordenador, para que ningún departamento quede solo en una fila */
+/* Always 2 x 2 on desktop, so no department is left alone on a row */
 .join-depts { margin-top: 36px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
 @media (max-width: 720px) { .join-depts { grid-template-columns: 1fr; } }
 .join-dept {
@@ -412,13 +412,15 @@ button.btn { border: 0; cursor: pointer; font: inherit; font-weight: 600; }
 .checks input, .consent input { width: 18px; height: 18px; accent-color: var(--red); flex: 0 0 auto; }
 .consent { display: flex; gap: 10px; align-items: flex-start; font-size: 0.9rem; color: var(--grey); margin: 4px 0 22px; cursor: pointer; }
 .consent input { margin-top: 2px; }
+.join-form button[disabled] { opacity: 0.6; cursor: wait; }
+.join-form__error { margin: 16px 0 0; padding: 12px 14px; border-radius: 8px; background: #FDECEC; color: var(--red-deep); font-size: 0.92rem; }
 
-/* ---------------- Pie ---------------- */
-/* Pie compacto, en el rojo del logo del equipo */
+/* ---------------- Footer ---------------- */
+/* Compact footer, in the red of the team logo */
 .footer { background: var(--red); color: rgba(255,255,255,0.85); padding: 32px 0 18px; font-size: 0.88rem; line-height: 1.5; }
 .footer a { color: rgba(255,255,255,0.85); text-decoration: none; }
 .footer a:hover { color: #fff; text-decoration: underline; }
-/* space-between deja la última columna ("Follow") pegada a la derecha */
+/* space-between keeps the last column ("Follow") against the right edge */
 .footer__grid { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 20px 48px; }
 .footer h4 { color: #fff; font-size: 0.72rem; letter-spacing: 0.14em; text-transform: uppercase; margin: 0 0 8px; }
 .footer ul { list-style: none; padding: 0; margin: 0; }

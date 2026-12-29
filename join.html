@@ -44,7 +44,7 @@
     </div>
   </section>
 
-  <!-- Cuándo se entra en el equipo. Cambia aquí el semestre si cambian las fechas. -->
+  <!-- How joining works: the three steps shown in the red band -->
   <section class="section section--red" style="padding:48px 0">
     <div class="wrap">
       <div class="grid grid--3 join-steps">
@@ -142,11 +142,12 @@
           <p class="muted">Have a question first? Write to <a href="mailto:floatforwarddtu@gmail.com">floatforwarddtu@gmail.com</a>.</p>
         </div>
 
-        <!-- Netlify recoge los envíos (data-netlify="true"). Se ven en el panel
-             de Netlify, sección Forms, formulario "join". -->
-        <form class="join-form" name="join" method="POST" action="join-thanks.html" data-netlify="true" netlify-honeypot="bot-field">
-          <input type="hidden" name="form-name" value="join">
-          <p hidden><label>Leave empty: <input name="bot-field"></label></p>
+        <!-- Applications are sent to the Google Sheet "Website - Join the team"
+             (account floatforwarddtu@gmail.com) through the Apps Script in
+             scripts/join-form-google-sheets.gs. If the script is redeployed with
+             a new URL, update the action attribute below. -->
+        <form class="join-form" name="join" method="POST" action="https://script.google.com/macros/s/AKfycbyLPE9tCTHOHFV6HhMtpQJe-x1VYmffJbKftA7jVjkn_7aK0LE4e3NKC-0D5jWeZX-nZA/exec">
+          <p hidden><label>Leave empty: <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
 
           <div class="field">
             <label for="name">Full name</label>
@@ -196,6 +197,7 @@
           </label>
 
           <button class="btn" type="submit">Register my interest</button>
+          <p class="join-form__error" role="alert" hidden>Sorry, your application could not be sent. Please try again in a moment, or write to us at <a href="mailto:floatforwarddtu@gmail.com">floatforwarddtu@gmail.com</a>.</p>
         </form>
 
       </div>
@@ -236,7 +238,7 @@
 
 <script src="assets/js/site.js"></script>
 <script>
-  // Al menos un departamento marcado antes de enviar
+  // At least one department must be ticked before sending
   (function () {
     var form = document.querySelector(".join-form");
     var boxes = form.querySelectorAll(".checks input");
@@ -247,6 +249,31 @@
     }
     boxes.forEach(function (b) { b.addEventListener("change", check); });
     check();
+  })();
+
+  // Send the application to the Google Sheet without leaving the page,
+  // then show the thank-you page. On failure the answers stay in the form.
+  (function () {
+    var form = document.querySelector(".join-form");
+    var button = form.querySelector('button[type="submit"]');
+    var error = form.querySelector(".join-form__error");
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+      error.hidden = true;
+      button.disabled = true;
+      button.textContent = "Sending…";
+      fetch(form.action, { method: "POST", body: new URLSearchParams(new FormData(form)) })
+        .then(function (res) { return res.json(); })
+        .then(function (data) {
+          if (!data.ok) throw new Error(data.error || "not-saved");
+          window.location.href = "join-thanks.html";
+        })
+        .catch(function () {
+          error.hidden = false;
+          button.disabled = false;
+          button.textContent = "Register my interest";
+        });
+    });
   })();
 </script>
 </body>
